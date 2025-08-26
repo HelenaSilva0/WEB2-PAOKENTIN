@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::main})}">
+  <main>
+
+    <form class="card"
+          th:action="@{/admin/paes}"  
+          th:object="${pao}"           
+          method="post">
+
+      <input type="hidden" th:field="*{id}"/>
+
+      <h2 th:text="*{nome != null} ? 'Editar pão' : 'Novo pão'">Pão</h2>
+
+      <label>
+        Nome
+        <input th:field="*{nome}" placeholder="Ex.: Francês" required />
+      </label>
+
+      <label>
+        Tempo de preparo (min)
+        <input th:field="*{tempoPreparoMin}" type="number" min="0" step="1" placeholder="0" required />
+      </label>
+
+      <label>
+        Descrição
+        <textarea th:field="*{descricao}" rows="3" placeholder="Notas sobre o pão..."></textarea>
+      </label>
+
+      <label>
+        Cor
+        <div style="display:flex; align-items:center; gap:.6rem;">
+          <input th:field="*{cor}" type="color" style="width:52px; height:36px; padding:0; border-radius:8px;" />
+          <span class="badge" th:style="'background:'+*{cor}" th:text="*{cor}">#90EE90</span>
+        </div>
+      </label>
+
+      <div class="actions">
+        <button class="button" type="submit">Salvar</button>
+        <a class="button ghost" th:href="@{/admin/paes}">Cancelar</a>
+      </div>
+    </form>
+
+
+  </main>
+</html>

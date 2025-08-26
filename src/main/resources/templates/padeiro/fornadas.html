@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::main})}">
+<main>
+  <section style="margin-bottom: 0.75rem;">
+    <h1 style="margin:0">Registre uma nova fornada:</h1>
+  </section>
+
+  <div class="grid pao-grid">
+    <form th:each="p : ${paes}" method="post" action="/padeiro/fornadas">
+      <input type="hidden" name="paoId" th:value="${p.id}">
+      <button class="btn-pao btn-lg btn-block"
+              th:style="'--pao-bg:'+${p.cor}"
+              th:text="${p.nome}">Pão</button>
+    </form>
+  </div>
+</main>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::main})}">
+<main>
+  <h2>Pães</h2>
+
+  <p>
+    <a class="button" th:href="@{/admin/paes/novo}">+ Novo pão</a>
+  </p>
+
+  <div class="card card--flush">
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Tempo (min)</th>
+          <th>Cor</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="p : ${paes}">
+          <td th:text="${p.nome}">nome</td>
+          <td th:text="${p.tempoPreparoMin}">0</td>
+          <td><span class="badge" th:style="'background:'+${p.cor}">#</span></td>
+          <td><a th:href="@{|/admin/paes/${p.id}|}">detalhe</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+</html>

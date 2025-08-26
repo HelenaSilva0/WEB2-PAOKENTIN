@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::main})}">
+<main>
+  <h2>Últimas fornadas</h2>
+  <p class="lead">Escolha seu pão preferido e veja quando a próxima
+    fornada sai do forno.</p>
+
+  <div class="grid">
+    <div th:each="s : ${status}" class="card pao" th:style="'--pao-bg:'+${s.pao.cor}">
+      <h3><span th:text="${s.pao.nome}">Pão</span></h3>
+
+      <p>
+        <strong>Início:</strong>
+        <span th:text="${#temporals.format(s.fornada.dataInicio, 'dd/MM/yyyy HH:mm')}">--</span>
+      </p>
+
+      <p>
+        <strong>Tempo de preparo:</strong>
+        <span th:text="${s.pao.tempoPreparoMin}">0</span> min
+      </p>
+
+      <div th:if="${!s.pronto}" class="prep">
+        <p>Em preparo…</p>
+        <p>
+          Falta:
+          <span class="timer"
+                th:attr="data-ready=${#temporals.format(s.prontoEm, 'yyyy-MM-dd''T''HH:mm:ssXXX')}">--:--</span>
+        </p>
+      </div>
+
+      <div th:if="${s.pronto}" class="done">
+        <p><strong>Pronto! 🥖</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function startTimers() {
+      const els = document.querySelectorAll('.timer');
+      function pad(n){return n.toString().padStart(2,'0')}
+      function tick(){
+        const now=new Date();
+        els.forEach(el=>{
+          const ready=new Date(el.getAttribute('data-ready'));
+          if(isNaN(ready.getTime())){el.textContent='--:--';return}
+          let diff=ready-now;
+          if(diff<=0){
+            el.textContent='00:00';
+            const prep=el.closest('.prep');
+            if(prep){prep.outerHTML='<div class="done"><p><strong>Pronto! 🥖</strong></p></div>'}
+          }else{
+            const s=Math.floor(diff/1000), m=Math.floor(s/60);
+            el.textContent=pad(m)+':'+pad(s%60);
+          }
+        })
+      }
+      tick(); setInterval(tick,1000);
+    }
+    document.addEventListener('DOMContentLoaded', startTimers);
+  </script>
+</main>
+</html>
